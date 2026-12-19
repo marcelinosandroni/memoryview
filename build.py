@@ -175,5 +175,5 @@ document.querySelectorAll('.row').forEach(function(r){{r.addEventListener('click
 document.querySelectorAll('.copy').forEach(function(b){{b.addEventListener('click',function(ev){{ev.stopPropagation();navigator.clipboard.writeText(b.dataset.cmd).then(function(){{b.textContent='copiado';setTimeout(function(){{b.textContent='copiar'}},1200)}})}})}});
 </script></body></html>'''
 open(HERE+'/index.html','w').write(out)
-open(os.path.expanduser('~/dev/memoria-mac.html'),'w').write(out)
+open(os.path.expanduser('~/dev/memoryview.html'),'w').write(out)
 print('html ok',len(out))

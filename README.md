@@ -4,7 +4,7 @@ Dashboard estático de memória do macOS, no design system **MATRIX** (surface `
 
 - `scan.py` — coleta RSS por app/grupo via `ps`, KPIs de `top`/`swapusage` → `snapshot.json`
 - `insights.py` — envia o retrato ao `opencode-go` (`deepseek-v4.1-flash`) e recebe até 6 insights acionáveis (JSON)
-- `build.py` — renderiza `index.html` (também copiado para `~/dev/memoria-mac.html`)
+- `build.py` — renderiza `index.html` (também copiado para `~/dev/memoryview.html`)
 - `./refresh.sh` — roda os três em sequência
 
 Chave da API: `~/.config/memoria-mac/opencode.key` (fallback `OPENCODE_GO_API_KEY` em `~/.hermes/.env`). Nunca commitar.
