@@ -1,0 +1,55 @@
+{
+ "resumo": "Memória sob pressão moderada: 19 GB de 24 GB em uso, compressor em 1,56 GB e 1,7 GB de swap ativo. Os principais consumidores são controláveis pelo usuário (Chrome com 22 renderers, Chrome for Testing, Hermes e Docker), com o grupo de sistema respondendo por WebKit e pelo Python que você iniciou.",
+ "insights": [
+  {
+   "alvo": "Google Chrome",
+   "titulo": "22 renderers do Chrome abertos consumindo 3,5 GB",
+   "acao": "Feche completamente o Chrome (não só as janelas) para liberar os renderers; se precisar manter, feche abas de sites pesados e reabra depois. Verifique com 'chrome://discards' quais abas podem ser descartadas.",
+   "comando": "osascript -e 'quit app \"Google Chrome\"'",
+   "ganho_gb": 2.5,
+   "risco": "baixo"
+  },
+  {
+   "alvo": "Google Chrome for Testing",
+   "titulo": "Instância de automação aberta ocupando 1,3 GB",
+   "acao": "Encerre a instância de testes (Selenium/Playwright/Puppeteer) que ficou rodando; normalmente é resto de script e pode ser fechada sem afetar o navegador principal.",
+   "comando": "pkill -f 'Google Chrome for Testing'",
+   "ganho_gb": 1.2,
+   "risco": "baixo"
+  },
+  {
+   "alvo": "Hermes",
+   "titulo": "App Electron com 3 helpers ativos usando 1,2 GB",
+   "acao": "Saia do Hermes pelo menu (Cmd+Q) e reabra quando necessário; apps Electron acumulam cache de renderer ao longo dos dias.",
+   "comando": "osascript -e 'quit app \"Hermes\"'",
+   "ganho_gb": 0.9,
+   "risco": "baixo"
+  },
+  {
+   "alvo": "Sistema & daemons (python3)",
+   "titulo": "Três processos python3 seus somando 0,69 GB",
+   "acao": "Liste os processos python3 e encerre apenas os que você não está usando (notebooks parados, servidores de teste). Evite matar em lote se algum for um serviço em execução.",
+   "comando": "ps -axo pid,rss,command | grep -i '[p]ython3' | sort -k2 -nr | head -5",
+   "ganho_gb": 0.6,
+   "risco": "medio"
+  },
+  {
+   "alvo": "Docker",
+   "titulo": "Docker Desktop ocioso consumindo 0,44 GB",
+   "acao": "Se não houver containers em uso agora, encerre o Docker Desktop; a VM do Docker voltará a alocar memória quando você reabrir.",
+   "comando": "osascript -e 'quit app \"Docker Desktop\"'",
+   "ganho_gb": 0.4,
+   "risco": "medio"
+  },
+  {
+   "alvo": "Sistema & daemons (mdworker_shared)",
+   "titulo": "Indexação do Spotlight com 10 workers ativos (0,2 GB)",
+   "acao": "Se você não depende de busca do Spotlight, desative a indexação do volume raiz para reduzir a atividade de fundo; pode reativar depois com 'sudo mdutil -i on /'.",
+   "comando": "sudo mdutil -i off /",
+   "ganho_gb": 0.2,
+   "risco": "medio"
+  }
+ ],
+ "generated_at": "19/12/2026 08:23:18",
+ "model": "deepseek-v4.1-flash"
+}
