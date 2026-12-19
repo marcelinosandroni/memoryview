@@ -1,5 +1,5 @@
 // Vercel serverless: recebe o snapshot da máquina do visitante e devolve insights do opencode-go.
-export const config = { runtime: "nodejs20.x" };
+export const config = { runtime: "nodejs" };
 
 const API = "https://opencode.ai/zen/go/v1/chat/completions";
 const MODEL = process.env.MEMORYVIEW_MODEL || "deepseek-v4.1-flash";
