@@ -14,4 +14,4 @@ cd ~/dev/memoria-mac
 ./refresh.sh && open index.html
 ```
 
-Deployed on Vercel: https://memoria-mac.vercel.app
+Deployed on Vercel: https://memoryview.vercel.app
