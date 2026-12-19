@@ -174,6 +174,6 @@ h1 em{{font-style:italic;font-family:'Playfair Display',Georgia,serif;font-weigh
 document.querySelectorAll('.row').forEach(function(r){{r.addEventListener('click',function(e){{if(e.target.closest('.copy'))return;r.classList.toggle('open')}})}});
 document.querySelectorAll('.copy').forEach(function(b){{b.addEventListener('click',function(ev){{ev.stopPropagation();navigator.clipboard.writeText(b.dataset.cmd).then(function(){{b.textContent='copiado';setTimeout(function(){{b.textContent='copiar'}},1200)}})}})}});
 </script></body></html>'''
-open(HERE+'/index.html','w').write(out)
+open(HERE+'/local-report.html','w').write(out)
 open(os.path.expanduser('~/dev/memoryview.html'),'w').write(out)
 print('html ok',len(out))
